@@ -421,7 +421,8 @@ export default function DesktopShell({
   }
   // #518: the admin decides per library which Utilities items exist; with
   // none on, the whole group is absent.
-  const showHidden = activeLibrary?.utilities?.hidden ?? false;
+  // #519: a passwordless user cannot unlock Hidden, so it is not offered.
+  const showHidden = (activeLibrary?.utilities?.hidden ?? false) && me.has_password !== false;
   const showImports = activeLibrary?.utilities?.imports ?? false;
   const utilities =
     showHidden || showImports ? (

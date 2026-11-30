@@ -36,6 +36,8 @@ export default function MoreScreen({
   const [managingPasskeys, setManagingPasskeys] = useState(false);
   const [choosingAvatar, setChoosingAvatar] = useState(false);
   const [transferFormat, setTransferFormat] = useTransferFormat();
+  // #519: a passwordless user cannot unlock Hidden, so it is not offered.
+  const showHidden = utilities.hidden && me.has_password !== false;
   return (
     <LargeTitleScreen
       title="More"
@@ -85,7 +87,7 @@ export default function MoreScreen({
           ))}
         </ul>
         {/* #518: the admin picks per library which Utilities items exist. */}
-        {(utilities.hidden || utilities.imports) && (
+        {(showHidden || utilities.imports) && (
           <ul className="more-screen__group" aria-label="Utilities">
             <li className="more-screen__group-label">Utilities</li>
             {utilities.imports && (
@@ -96,7 +98,7 @@ export default function MoreScreen({
                 </button>
               </li>
             )}
-            {utilities.hidden && (
+            {showHidden && (
               <li>
                 <button type="button" className="more-screen__item" onClick={() => onNavigate("/hidden")}>
                   <Icon name="hidden" className="more-screen__icon" />
@@ -155,11 +157,17 @@ export default function MoreScreen({
               </button>
             </li>
           )}
+          {me.has_password === false ? (
+            <li>
+              <p className="more-screen__item more-screen__item--static">No password. Ask an admin to set one.</p>
+            </li>
+          ) : (
           <li>
             <button type="button" className="more-screen__item" onClick={() => setChangingPassword(true)}>
               Change password
             </button>
           </li>
+          )}
           <li>
             <button type="button" className="more-screen__item" onClick={() => setManagingPasskeys(true)}>
               Passkeys
