@@ -1,4 +1,4 @@
-"""P1.18: the access-control test from CLAUDE.md.
+"""P1.18: the access-control test from docs/SPEC.md.
 
 User A is assigned only library L1, user B only library L2. Every
 `/api/libraries/{library_id}/...` route is enumerated from the app itself (not
@@ -50,7 +50,7 @@ class World:
         originals = root / "originals"
         originals.mkdir(parents=True)
         self.conn.execute(
-            "INSERT INTO libraries (display_name, path) VALUES (?, ?)",
+            "INSERT INTO libraries (display_name, path, utilities_enabled, utilities_hidden) VALUES (?, ?, 1, 1)",
             (name, str(root)),
         )
         library_id = self.conn.execute(
